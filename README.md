@@ -1,185 +1,72 @@
-<p align="center">
-  <img src="assets/banner.png" alt="DeepScan AI Banner">
-</p>
+
 
 # 🚀 DeepScan AI
-AI-Powered Deepfake Detection System
 
-[![License](https://img.shields.io/github/license/ayush-68789/SachAi?style=flat)](https://github.com/ayush-68789/SachAi/blob/main/LICENSE) [![Stars](https://img.shields.io/github/stars/ayush-68789/SachAi?style=flat)](https://github.com/ayush-68789/SachAi/stargazers) [![Issues](https://img.shields.io/github/issues/ayush-68789/SachAi?style=flat)](https://github.com/ayush-68789/SachAi/issues)
+### AI-Powered Deepfake Detection System
 
-Brief: DeepScan AI is an open-source AI system to detect deepfake images and videos circulating on social media. It provides image/video forensic analysis, a confidence score, and a web interface to upload media for inspection.
+DeepScan AI is a web-based system designed to **detect deepfake images and videos using AI-driven analysis**.
+The platform helps identify manipulated media circulating on social networks and online platforms.
 
-Demo / Live: (Add demo link here)
+With the rapid rise of generative AI, fake media is increasingly used for scams, misinformation, identity manipulation, and harmful digital content. DeepScan AI aims to provide a tool that can analyze media and determine whether it is **authentic or artificially generated**.
 
-Screenshot: (Add screenshot at ./public/screenshot.png or link here)
+---
 
-Purpose:
-- Detect AI-generated images and videos
-- Identify deepfake manipulation patterns
-- Help prevent scams, misinformation, and non-consensual explicit content
+# 🧠 About the Project
 
-Repository: https://github.com/ayush-68789/SachAi
+DeepScan AI analyzes uploaded media and evaluates it using AI-assisted forensic techniques. The system examines patterns in images or video frames and provides a **confidence score** indicating the likelihood of deepfake manipulation.
 
-Badges
+The goal of the project is to improve **digital trust and media verification** by providing accessible detection tools.
 
-Place at top of the README (already added above):
-- Build/CI (if available)
-- License
-- GitHub stars
-- Open issues
+---
 
-Example (already used):
-[![License](https://img.shields.io/github/license/ayush-68789/SachAi?style=flat)](https://github.com/ayush-68789/SachAi/blob/main/LICENSE) [![Stars](https://img.shields.io/github/stars/ayush-68789/SachAi?style=flat)](https://github.com/ayush-68789/SachAi/stargazers)
+# ✨ Key Features
 
-🧠 About DeepScan AI
+🔍 **Deepfake Detection**
+Identifies manipulated images and videos created using generative AI models.
 
-🔍 DeepScan AI is an open-source AI system designed to detect deepfake images and videos circulating on social media platforms.
+🖼 **Image Analysis**
+Examines pixel patterns and inconsistencies to detect image tampering.
 
-With the rapid rise of AI-generated media, deepfakes are increasingly used for:
-- Online scams
-- Misinformation campaigns
-- Identity manipulation
-- Non-consensual explicit content
+🎥 **Video Frame Analysis**
+Analyzes individual frames to detect synthetic or manipulated content.
 
-DeepScan AI aims to build technology that can identify manipulated media and protect users from digital deception.
+📊 **Confidence Score**
+Returns a probability score indicating whether media is authentic or deepfake.
 
-✨ Features
+🌐 **Web Interface**
+Users can upload media files through a simple web interface for analysis.
 
-Key features:
-- 🔍 Deepfake Detection — AI-based detection system for images and video.
-- 🖼 Image Analysis — Detects manipulated images and tweaks at the pixel/semantic level.
-- 🎥 Video Analysis — Frame-by-frame forensic inspection and temporal analysis.
-- 📊 Confidence Score — Returns an authenticity probability for each analyzed media.
-- 🌐 Web Interface — Upload media through the UI for quick checks.
-- ⚡ Fast API — Low-latency detection API for integration into apps and browser plugins.
+⚡ **API Support**
+Detection functionality can be integrated into other applications or platforms.
 
-🏗 Tech Stack
+---
 
-Frontend:
-- HTML, CSS, JavaScript
-- Vite
+# 🏗 Tech Stack
 
-Backend:
-- Node.js, Express.js
+**Frontend**
 
-AI / Analysis:
-- Google Generative AI API (as available)
-- Custom frame forensic analysis
+* HTML
+* CSS
+* JavaScript
+* Vite
 
-(Consider adding versions and Dockerfile if you plan to containerize.)
+**Backend**
 
-📂 Project Structure
+* Node.js
+* Express.js
 
-Root layout:
+**AI / Media Analysis**
 
-```
-SachAi
-│
-├── backend
-│   ├── server.js
-│   ├── routes
-│   └── analysis
-│
-├── frontend
-│   ├── src
-│   └── components
-│
-├── public
-│
-├── LICENSE
-├── README.md
-└── CITATION.cff
-```
+* AI-based forensic detection pipeline
+* Generative AI analysis APIs
 
-Notes:
-- backend/analysis — contains deepfake detection pipeline and helpers.
-- frontend/src — UI and upload/preview components.
-- public — static assets and example screenshots.
+---
 
-⚙️ Installation
 
-Prerequisites:
-- Node.js (LTS)
-- npm or yarn
 
-Clone and install:
+# 🧪 Example Output
 
-```bash
-# clone
-git clone https://github.com/ayush-68789/SachAi.git
-cd SachAi
-
-# install root deps (if any) or per-folder
-npm install
-# if frontend and backend have their own package.json, run inside each folder
-# cd backend && npm install
-# cd ../frontend && npm install
-```
-
-Environment variables:
-Create a `.env` file in backend (example):
-
-```
-PORT=5000
-GOOGLE_API_KEY=your_google_api_key_here
-# any other keys used by analysis pipeline
-```
-
-Start locally:
-
-```bash
-# from project root
-npm start
-# or run backend and frontend separately
-# cd backend && npm run dev
-# cd frontend && npm run dev
-```
-
-If using Docker, add Dockerfile and docker-compose to simplify setup.
-
-Environment Variables
-
-Example `.env` (backend):
-
-```
-PORT=5000
-GOOGLE_API_KEY=your_google_api_key_here
-NODE_ENV=development
-```
-
-- Keep API keys secret. Use GitHub Secrets for CI and do not commit `.env` to the repo.
-
-Run Locally
-
-1. Install dependencies (see Installation)
-2. Set `.env` variables
-3. Start backend:
-
-```bash
-cd backend
-npm run dev # or node server.js
-```
-
-4. Start frontend:
-
-```bash
-cd frontend
-npm run dev
-```
-
-Open UI at http://localhost:5173 (or the Vite dev server port) and send requests to the backend at the configured PORT.
-
-🧪 Example API Response
-
-Example: POST /api/analyze (multipart/form-data with `file`)
-
-Request (curl):
-
-```bash
-curl -X POST "http://localhost:5000/api/analyze" -F "file=@./sus_image.jpg"
-```
-
-Response (JSON):
+Example response from the analysis system:
 
 ```json
 {
@@ -188,100 +75,46 @@ Response (JSON):
 }
 ```
 
-Notes:
-- The `label` can be `Deepfake` or `Authentic` (or other categories depending on detection model).
-- `confidence` is a calibrated probability indicating the model's belief.
+Possible results:
 
-Usage / Examples
+* **Deepfake**
+* **Authentic**
 
-JavaScript (fetch):
+The confidence score represents how likely the media is manipulated.
 
-```javascript
-const formData = new FormData();
-formData.append('file', fileInput.files[0]);
+---
 
-fetch('http://localhost:5000/api/analyze', {
-  method: 'POST',
-  body: formData
-}).then(r => r.json()).then(console.log);
-```
+# 🗺 Future Improvements
 
-cURL example (same as API section):
+Planned enhancements for the project:
 
-```bash
-curl -X POST "http://localhost:5000/api/analyze" -F "file=@./sus_image.jpg"
-```
+* Improved deepfake detection accuracy
+* Advanced video analysis models
+* Custom trained machine learning model
+* Browser extension for detecting deepfakes on social media
+* Real-time media verification system
 
-🗺 Roadmap (short-term -> long-term)
+---
 
-Short term:
-- Improve deepfake image detection accuracy
-- Add better logging and test coverage
+# 📜 License
 
-Medium term:
-- Add video deepfake analysis (frame extraction & temporal models)
-- Train and integrate a custom ML model
-- Browser extension for social media
+This project is released under the **MIT License**.
 
-Long term:
-- Mobile app integration
-- Real-time deepfake scanner
-- Achieve 95–99% detection accuracy
+---
 
-Contributions to any of these items are welcome — see Contributing below.
+# 👩‍💻 Author
 
-🤝 Contributing
+**Shravani Dhuri**
 
-Thank you for considering contributing! Suggested workflow:
+GitHub:
+[https://github.com/Shravanidhuri](https://github.com/Shravanidhuri)
 
-1. Fork repository
-2. Create a branch: `git checkout -b feat/short-description`
-3. Commit changes with clear messages
-4. Push branch to your fork
-5. Open a Pull Request describing the change and referencing issues
+---
 
-Please add tests for major changes and follow the project's coding style.
+⭐ If you like the project, consider **starring the repository**.
 
-Recommended files to add to repo if not present:
-- CONTRIBUTING.md — contribution guidelines
-- CODE_OF_CONDUCT.md — community expectations
-- .github/ISSUE_TEMPLATE and .github/PULL_REQUEST_TEMPLATE
+---
 
-If you plan to work on a roadmap item, open an issue to discuss the design first.
 
-Running Tests
 
-No test suite is included yet. Recommended:
-- Add unit tests for analysis pipeline (Jest/Mocha)
-- Add integration tests for API endpoints
-
-Example command (once tests added):
-
-```bash
-npm test
-```
-
-📜 License
-
-This project is licensed under the MIT License.
-
-See: https://github.com/ayush-68789/SachAi/blob/main/LICENSE
-
-© 2026 Ayush Chaurasia
-
-Authors
-
-- Ayush Chaurasia — https://github.com/ayush-68789
-
-Contributors: https://github.com/Aadi768
-
-⭐ Support the Project
-
-If you like the project:
-
-- ⭐ Star the repository: https://github.com/ayush-68789/SachAi
-- 🍴 Fork the project and submit PRs
-- 🤝 Join development or open issues for features/bugs
-
-For questions or feedback, open an issue or contact the author via their GitHub profile.
-
+These make the repo look **hackathon / recruiter level impressive**.
